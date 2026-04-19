@@ -1,0 +1,39 @@
+========================================
+WINDOWS COMMANDS
+========================================
+
+Get IP and Gateway:
+ipconfig | findstr "IPv4"
+route print | findstr "0.0.0.0"
+
+List current routes:
+route print | findstr "192.168"
+
+Delete route:
+route delete 192.168.4.0
+route delete 192.168.5.0
+route delete 192.168.6.0
+
+Add route (replace X with 4, 5, or 6):
+route add 192.168.X.0 mask 255.255.255.0 GATEWAY_IP
+
+Example:
+route add 192.168.5.0 mask 255.255.255.0 192.168.6.1
+
+
+set it back to DHCP:
+netsh interface ip set address "Wi-Fi" dhcp
+netsh interface ip set dns "Wi-Fi" dhcp
+
+disable wifi
+netsh interface set interface "Wi-Fi" admin=disable
+netsh interface set interface "Wi-Fi" admin=enable
+
+ipconfigroute
+
+---
+
+
+Remove-ItemProperty -Path "HKLM:\Software\Policies\Microsoft\Windows\WcmSvc\GroupPolicy" -Name "fMinimizeConnections"
+
+Set-ItemProperty -Path "HKLM:\Software\Policies\Microsoft\Windows\WcmSvc\GroupPolicy" -Name "fMinimizeConnections" -Value 1 -Type DWord
